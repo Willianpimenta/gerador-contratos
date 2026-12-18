@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de Contratos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top no-print">
+    <h1>📄 Gerador de Contratos</h1>
+    <p>Escolha um modelo, descreva o negócio e deixe a IA preencher. Revise, gere e imprima em PDF.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel no-print">
+      <label class="field">
+        <span>Modelo</span>
+        <select id="template"></select>
+      </label>
+      <p id="template-desc" class="muted"></p>
+
+      <details class="ai-box" open>
+        <summary>✨ Preencher com IA</summary>
+        <textarea id="description" rows="5" placeholder="Ex.: Aluguel do apto 302 da Rua das Flores, 100, Meireles, Fortaleza. Locadora Maria da Silva, CPF 529.982.247-25. Inquilino João Souza, CPF 111.444.777-35. R$ 2.500 por mês, vencimento dia 10, começa em 1º de janeiro de 2027, 30 meses, garantia seguro-fiança."></textarea>
+        <button id="extract" class="secondary">Preencher campos</button>
+        <p id="ai-status" class="muted"></p>
+      </details>
+
+      <form id="form"></form>
+      <div id="errors" class="errors" hidden></div>
+      <button id="generate" class="primary">Gerar contrato</button>
+    </section>
+
+    <section class="preview">
+      <div class="toolbar no-print" id="toolbar" hidden>
+        <button id="review" class="secondary">🔍 Revisar com IA</button>
+        <button id="print" class="secondary">🖨️ Imprimir / PDF</button>
+        <button id="copy" class="secondary">📋 Copiar texto</button>
+      </div>
+      <div id="review-box" class="review no-print" hidden></div>
+      <div id="contract" class="paper">
+        <p class="placeholder">O contrato aparece aqui.</p>
+      </div>
+      <p class="disclaimer no-print">Modelos genéricos para agilizar o rascunho. Revise sempre com um advogado antes de assinar.</p>
+    </section>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
